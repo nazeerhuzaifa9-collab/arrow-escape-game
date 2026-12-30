@@ -31,12 +31,9 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-       - name: Install dependencies and build web app
+      - name: Install dependencies and build web app
         run: |
           npm install --legacy-peer-deps
-          npm run build
-        run: |
-          npm ci || npm install
           npm run build
 
       - name: Setup Capacitor Android if missing
