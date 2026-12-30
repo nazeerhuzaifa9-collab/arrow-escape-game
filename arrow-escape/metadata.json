@@ -1,0 +1,6 @@
+{
+  "name": "Arrow Escape",
+  "description": "A clean, handcrafted 2D directional arrow-maze puzzle game with 500 deterministic levels, custom silhouettes, themes, sound effects, and AdMob native bridge readiness.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

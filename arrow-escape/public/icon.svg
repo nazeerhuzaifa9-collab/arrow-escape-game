@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="112" fill="#141D38" />
+  <rect x="28" y="28" width="456" height="456" rx="88" stroke="#243158" stroke-width="4" />
+
+  <!-- Subtle maze reference nodes -->
+  <circle cx="144" cy="144" r="7" fill="#2A3A66" />
+  <circle cx="256" cy="144" r="7" fill="#2A3A66" />
+  <circle cx="368" cy="144" r="7" fill="#2A3A66" />
+  <circle cx="144" cy="256" r="7" fill="#2A3A66" />
+  <circle cx="256" cy="256" r="7" fill="#2A3A66" />
+  <circle cx="368" cy="256" r="7" fill="#2A3A66" />
+  <circle cx="144" cy="368" r="7" fill="#2A3A66" />
+  <circle cx="256" cy="368" r="7" fill="#2A3A66" />
+  <circle cx="368" cy="368" r="7" fill="#2A3A66" />
+
+  <!-- Sky blue secondary winding arrow (escaping right) -->
+  <path
+    d="M144 368 H256 V256 H356"
+    stroke="#38BDF8"
+    stroke-width="34"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M322 214 L384 256 L322 298"
+    stroke="#38BDF8"
+    stroke-width="34"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Crisp coral escape arrow (curving up and out) -->
+  <path
+    d="M144 268 V144 H256 V112"
+    stroke="#FF6B5A"
+    stroke-width="34"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M214 148 L256 88 L298 148"
+    stroke="#FF6B5A"
+    stroke-width="34"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Crisp white short accent bar arrow (lower right pointing down) -->
+  <path
+    d="M368 320 V388"
+    stroke="#F8FAFC"
+    stroke-width="30"
+    stroke-linecap="round"
+  />
+  <path
+    d="M334 358 L368 400 L402 358"
+    stroke="#F8FAFC"
+    stroke-width="30"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>
