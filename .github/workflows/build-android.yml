@@ -38,7 +38,7 @@ jobs:
 
       - name: Setup Capacitor Android if missing
         run: |
-          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npm install --no-save --legacy-peer-deps @capacitor/core @capacitor/cli @capacitor/android
           if [ ! -f capacitor.config.json ] && [ ! -f capacitor.config.ts ]; then
             npx cap init "Arrow Escape" "com.huzaifanazeer.arrowescape" --web-dir dist
           fi
