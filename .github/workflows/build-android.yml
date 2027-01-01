@@ -1,4 +1,4 @@
-name: Build Android Release
+name: Build Android Signed Release
 
 on:
   workflow_dispatch:
@@ -10,7 +10,7 @@ on:
       - '.github/workflows/build-android.yml'
 
 jobs:
-  build:
+  build-release:
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -23,10 +23,10 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: Setup Java
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: 'temurin'
           java-version: '21'
@@ -52,15 +52,41 @@ jobs:
           fi
           npx cap sync android
 
-      - name: Build debug APK artifact
+      - name: Decode release keystore
+        run: |
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > android/app/release-key.jks
+
+      - name: Configure Gradle signing for release
+        run: |
+          cat << 'EOF' >> android/app/build.gradle
+
+          android.signingConfigs {
+              release {
+                  storeFile file("release-key.jks")
+                  storePassword "${{ secrets.KEYSTORE_PASSWORD }}"
+                  keyAlias "${{ secrets.KEY_ALIAS }}"
+                  keyPassword "${{ secrets.KEY_PASSWORD }}"
+              }
+          }
+          android.buildTypes.release.signingConfig = android.signingConfigs.release
+          EOF
+
+      - name: Build signed AAB and APK
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew bundleRelease assembleRelease
 
-      - name: Upload APK artifact
+      - name: Upload Release AAB artifact
         uses: actions/upload-artifact@v4
         with:
-          name: arrow-escape-debug-apk
-          path: arrow-escape/android/app/build/outputs/apk/debug/app-debug.apk
+          name: arrow-escape-signed-aab
+          path: arrow-escape/android/app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+
+      - name: Upload Signed Release APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: arrow-escape-signed-apk
+          path: arrow-escape/android/app/build/outputs/apk/release/*.apk
           if-no-files-found: error
